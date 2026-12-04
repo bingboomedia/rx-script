@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Dawn — RX Vocal Cleanup Script</title>
   <style>
@@ -444,31 +447,31 @@ minus 1 dB true peak so the file meets the delivery specification.</p>
   <script>
   (function() {
     const refreshBtn = document.getElementById('refresh-btn');
+    const toast = document.getElementById('refresh-toast');
 
-    function restoreScroll() {
+    function showToast(text) {
+      if (!toast) return;
+      const textEl = toast.querySelector('.toast-text');
+      if (textEl) textEl.textContent = text || 'Refreshed';
+      toast.classList.add('show');
+      setTimeout(function() { toast.classList.remove('show'); }, 1800);
+    }
+
+    function restoreScrollFromParams() {
       try {
         const params = new URLSearchParams(window.location.search);
         const yStr = params.get('scroll');
         if (yStr !== null) {
           const y = parseInt(yStr, 10);
           if (!isNaN(y) && y >= 0) {
-            // Wait a bit for layout
             setTimeout(function() {
               window.scrollTo(0, y);
-              // Clean the URL so it doesn't stay in history forever
               const clean = new URL(window.location.href);
               clean.searchParams.delete('scroll');
               clean.searchParams.delete('_');
               history.replaceState(null, '', clean.pathname + clean.search + clean.hash);
-              // Show refreshed animation
-              const toast = document.getElementById('refresh-toast');
-              if (toast) {
-                toast.classList.add('show');
-                setTimeout(function() {
-                  toast.classList.remove('show');
-                }, 1800);
-              }
-            }, 80);
+              showToast('Refreshed');
+            }, 60);
           }
         }
       } catch (e) {}
@@ -477,22 +480,44 @@ minus 1 dB true peak so the file meets the delivery specification.</p>
     refreshBtn.addEventListener('click', function(e) {
       e.preventDefault();
       const y = Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('scroll', String(y));
-        url.searchParams.set('_', String(Date.now())); // cache buster
-        // Changing the query string forces a full navigation/reload
-        window.location.assign(url.toString());
-      } catch (err) {
-        // Fallback
-        window.location.reload();
-      }
+      showToast('Updating…');
+
+      // Build a cache-busted URL
+      const base = window.location.pathname;
+      const fetchUrl = base + '?_=' + Date.now();
+
+      fetch(fetchUrl, { cache: 'no-store', headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' } })
+        .then(function(res) { return res.text(); })
+        .then(function(html) {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const newContent = doc.getElementById('content');
+          const oldContent = document.getElementById('content');
+          if (newContent && oldContent) {
+            oldContent.innerHTML = newContent.innerHTML;
+            setTimeout(function() {
+              window.scrollTo(0, y);
+              showToast('Updated');
+            }, 40);
+          } else {
+            const nav = new URL(window.location.href);
+            nav.searchParams.set('scroll', String(y));
+            nav.searchParams.set('_', String(Date.now()));
+            window.location.assign(nav.toString());
+          }
+        })
+        .catch(function() {
+          const nav = new URL(window.location.href);
+          nav.searchParams.set('scroll', String(y));
+          nav.searchParams.set('_', String(Date.now()));
+          window.location.assign(nav.toString());
+        });
     });
 
     if (document.readyState === 'complete') {
-      restoreScroll();
+      restoreScrollFromParams();
     } else {
-      window.addEventListener('load', restoreScroll);
+      window.addEventListener('load', restoreScrollFromParams);
     }
   })();
   </script>
