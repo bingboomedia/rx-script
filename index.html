@@ -120,80 +120,181 @@ the Open item and click it so that I can load the raw file.</p>
 <p><strong>GO to File in the top menu bar at the very top of the
 screen.</strong></p>
 <p><strong>CLICK Open.</strong></p>
-<p>I am going to navigate to the desktop and select the raw vocal WAV
-file, then click Open.</p>
-<p><strong>NAVIGATE to the desktop.</strong></p>
-<p><strong>SELECT the raw vocal file.</strong></p>
-<p><strong>CLICK Open.</strong></p>
-<p>The file is now open in RX. I am going to look at the spectrogram and
-waveform so I can see the problems clearly.</p>
-<p><strong>LOOK at the spectrogram and waveform.</strong></p>
-<p>I can see two bright vertical lines in the spectrogram that match the
-clicks I heard, and a thick low-frequency blob on the word kept that
-matches the plosive.</p>
-<p>I am going to open Waveform Statistics from the right side panel under
-Measurements so that I can record the baseline levels.</p>
-<p><strong>OPEN Waveform Statistics from the right side panel under
-Measurements.</strong></p>
-<p>The baseline is minus 13.88 dB RMS and minus 17.3 LUFS integrated.</p>
-<p><strong>NOTE the baseline: -13.88 dB RMS, -17.3 LUFS.</strong></p>
-<p><strong>CLOSE Waveform Statistics.</strong></p>
-<p>Step 3 – Remove the two clicks with De-click</p>
-<p>I am going to move the cursor to the Module list on the right side
-panel and find the De-click module, which sits in the Spectral Repair
-section near the top of the list, so that I can remove the clicks.</p>
+<p>In the file dialog that appears on the screen I am going to select
+the same raw vocal file from the desktop and click the Open button in
+the bottom-right of the dialog.</p>
+<p><strong>SELECT the raw vocal file and open it.</strong></p>
+<p>I am going to move the cursor to the right side panel of the RX
+window and scroll down to the Measurements section so that I can open
+Waveform Stats and record the baseline numbers.</p>
+<p>I am going to click Waveform Stats.</p>
 <p><strong>LOOK at the Module list on the right side panel.</strong></p>
-<p><strong>FIND the De-click module in the Spectral Repair section near
-the top of the list.</strong></p>
+<p><strong>FIND Waveform Stats under the Measurements
+section.</strong></p>
+<p><strong>CLICK Waveform Stats.</strong></p>
+<p>The Waveform Statistics window opens on the screen. True peak is plus
+2.01 dB, sample peak is 0.00 dB, total RMS is minus 13.88 dB, possibly
+clipped samples are 550, and integrated loudness is minus 17.3 LUFS. The
+true peak is already over the delivery limit and there are clipped
+samples, so I need to clean the transients before I do any loudness
+work.</p>
+<p><strong>CLOSE the Waveform Statistics window by clicking the close
+button in the top left of that window.</strong></p>
+<p>Step 3 – De-click</p>
+<p>I am going to move the cursor to the zoom controls in the
+bottom-right corner of the main spectrogram view and zoom into the click
+on the word What at the start of the file so that I can see the
+transient clearly.</p>
+<p><strong>ZOOM into the first click on the word What using the zoom
+controls in the bottom right corner of the main spectrogram
+view.</strong></p>
+<p>I am going to select the click region with the Time selection tool
+from the bottom toolbar so that I can process only that short
+section.</p>
+<p><strong>SELECT the click region on What with the Time selection tool
+from the bottom toolbar.</strong></p>
+<p>I am going to slide the view balance control in the left bottom
+corner to make the view 90 percent spectrogram and 10 percent waveform
+so that the click becomes more visible.</p>
+<p><strong>SLIDE the view balance control in the left bottom corner to
+90 percent spectrogram and 10 percent waveform.</strong></p>
+<p>The vertical bright line shows the click transient on What.</p>
+<p>I am going to move the cursor to the Module list on the right side
+panel of the RX window and scroll until I reach De-click, which sits
+above De-clip and below De-bleed in the Repair section, so that I can
+open the correct module.</p>
+<p>I am going to click De-click so the module panel opens.</p>
+<p><strong>LOOK at the Module list on the right side panel.</strong></p>
+<p><strong>FIND De-click, which sits above De-clip and below De-bleed in
+the Repair section.</strong></p>
 <p><strong>CLICK De-click to open it.</strong></p>
-<p>I am going to select the first click on the word What by clicking and
-dragging a short selection around the bright vertical line in the
-spectrogram.</p>
-<p><strong>SELECT the first click on the word What.</strong></p>
-<p>I am going to move to the Sensitivity slider. It is on the right side
-of the De-click panel, not in the middle. This click is too strong for a
-lower setting. Only the maximum Sensitivity of 10 fully removes it
-without leaving a residual click, so I am setting it to 10.0.</p>
-<p><strong>MOVE to the Sensitivity slider on the right side of the
-De-click panel.</strong></p>
-<p><strong>SET Sensitivity to 10.0 because the click is too strong for
-anything lower.</strong></p>
-<p>I am going to click Preview to hear the result, then Render to apply
-it.</p>
+<p>I am going to move the cursor to the Algorithm dropdown at the top of
+the De-click module panel and set it to Multi-band (random clicks)
+because this algorithm targets short broadband clicks without affecting
+longer sounds.</p>
+<p>I am going to move to the Sensitivity slider on the right side of the
+module panel and set it to 10.0 because this click is too strong. Only
+the maximum sensitivity will fully catch and remove it without leaving a
+residual click.</p>
+<p>Below that I am going to set Click widening to 3.1 ms so that the
+detection window covers the full transient.</p>
+<p><strong>SET Algorithm to Multi-band (random clicks) in the Algorithm
+dropdown at the top of the De-click module panel.</strong></p>
+<p><strong>SET Sensitivity to 10.0 using the Sensitivity slider on the
+right side of the module panel.</strong></p>
+<p><strong>SET Click widening to 3.1 ms using the Click widening control
+just below the Sensitivity slider.</strong></p>
+<p>I am going to click Preview at the bottom of the module panel, and
+listen.</p>
+<p>Now it sounds like the harsh click is successfully removed, lets go
+ahead and Render.</p>
+<p><strong>CLICK Preview at the bottom of the module panel, then
+Render.</strong></p>
+<p>After rendering, as we can see the bright harsh transient energy is
+gone, as we can see in the spectrogram.</p>
+<p>Lets recheck the waveform statistics of this click region.</p>
+<p><strong>OPEN Waveform Statistics on the same selection from the right
+side panel under Measurements.</strong></p>
+<p>Before De-click this selection had a true peak of plus 2.01 dB and 6
+clipped samples. After De-click the true peak is minus 6.72 dB and
+clipped samples are zero. The click on What is gone.</p>
+<p>Now lets move on to the next click in the file that sits just after
+the word information, and select that region.</p>
+<p><strong>ZOOM to the second click after the word
+information.</strong></p>
+<p><strong>SELECT the second click region after information with the
+Time selection tool from the bottom toolbar.</strong></p>
+<p>The spectrogram shows a bright vertical line after information and
+the waveform has a sharp spike.</p>
+<p>Lets move the waveform/spectrogram opacity slider in the bottom left
+corner, to show waveform opacity by about 10% and then show the waveform
+of the click as well.</p>
+<p>As it can be seen, the waveform has a sharp spike in that region
+too.</p>
+<p>Lets check the waveform stats of this click region.</p>
+<p>I am going to click on Waveform Statistics in the Module list on the
+right side panel, under the Measurements section.</p>
+<p>Now the waveform stat window is open.</p>
+<p><strong>OPEN Waveform Statistics on this selection before processing
+from the right side panel under Measurements.</strong></p>
+<p>This 2nd click region has a true peak of plus 1.68 dB and 66 clipped
+samples.</p>
+<p>I am going to open De-click again from the Module list on the right
+side panel and keep the same settings so that I can compare the result
+on the second click.</p>
+<p>I am going to apply the same De-click settings to the click after
+information so I can compare the result.</p>
+<p><strong>OPEN De-click again from the Module list on the right side
+panel.</strong></p>
+<p><strong>KEEP the same settings (Multi-band, Sensitivity 10.0, Click
+widening 3.1 ms).</strong></p>
 <p><strong>CLICK Preview, then Render.</strong></p>
-<p>I am going to select the second click after the word information the
-same way and set Sensitivity to 10.0 again for the same reason, then
-Preview and Render.</p>
-<p><strong>SELECT the second click after information.</strong></p>
-<p><strong>SET Sensitivity to 10.0.</strong></p>
-<p><strong>CLICK Preview, then Render.</strong></p>
-<p><strong>CLOSE the De-click module.</strong></p>
-<p>Step 4 – Attenuate the plosive on kept with De-plosive</p>
+<p><strong>OPEN Waveform Statistics on the same selection after
+processing from the right side panel under Measurements.</strong></p>
+<p>After De-click the true peak dropped to minus 27.32 dB and clipped
+samples are now zero. Both clicks are removed without damaging the
+surrounding voice.</p>
+<p><strong>CLOSE the De-click module by clicking the close button on the
+module panel.</strong></p>
+<p>Step 4 – De-plosive</p>
+<p>I am going to zoom to the plosive on the word kept near the end of
+the file and select the plosive region so that I can process only that
+low-frequency event.</p>
+<p><strong>ZOOM to the plosive on the word kept.</strong></p>
+<p><strong>SELECT the plosive region on kept.</strong></p>
+<p>The spectrogram shows strong energy below 300 Hz on kept.</p>
 <p>I am going to move the cursor to the Module list on the right side
-panel and click the De-plosive module, which sits just below De-click in
-the Spectral Repair section, so that I can clean the hard plosive on the
-word kept.</p>
+panel and click De-plosive, which sits below De-hum and above De-reverb
+in the Repair section, so that I can attenuate the plosive.</p>
+<p>I am going to open the De-plosive module from the Module list so I
+can attenuate the low-frequency plosive on kept.</p>
 <p><strong>LOOK at the Module list on the right side panel.</strong></p>
-<p><strong>FIND the De-plosive module just below De-click in the
-Spectral Repair section.</strong></p>
+<p><strong>FIND De-plosive, which sits below De-hum and above De-reverb
+in the Repair section.</strong></p>
 <p><strong>CLICK De-plosive to open it.</strong></p>
-<p>I am going to select the plosive on the word kept by dragging a
-selection around the thick low-frequency blob.</p>
-<p><strong>SELECT the plosive on the word kept.</strong></p>
-<p>I am going to set the Frequency limit to 342 Hz so only the plosive
-energy is affected and the rest of the voice stays natural.</p>
-<p><strong>SET Frequency limit to 342 Hz.</strong></p>
+<p>I am going to set the Algorithm dropdown at the top of the De-plosive
+module panel to Moderate Reduction because this amount reduces the
+plosive without making the voice thin.</p>
+<p>I am going to set Sensitivity to 7.0 using the slider in the middle
+of the panel, Strength to 6.0 on the slider just below it, and Frequency
+limit to 342 Hz on the control at the bottom of the panel so that only
+the plosive energy is affected.</p>
 <p>I am going to click Preview then Render.</p>
+<p><strong>SET Algorithm to Moderate Reduction in the Algorithm dropdown
+at the top of the De-plosive module panel.</strong></p>
+<p><strong>SET Sensitivity to 7.0 using the Sensitivity slider in the
+middle of the module panel.</strong></p>
+<p><strong>SET Strength to 6.0 using the Strength slider just below
+Sensitivity.</strong></p>
+<p><strong>SET Frequency limit to 342 Hz using the Frequency limit
+control at the bottom of the module panel.</strong></p>
 <p><strong>CLICK Preview, then Render.</strong></p>
+<p>This attenuates the low-frequency plosive on kept without thinning
+the voice.</p>
+<p><strong>OPEN Waveform Statistics on the same selection from the right
+side panel under Measurements.</strong></p>
+<p>Before De-plosive this selection had a true peak of plus 0.02 dB,
+total RMS of minus 3.26 dB and 478 clipped samples. After De-plosive the
+true peak is minus 24.62 dB, total RMS is minus 36.49 dB and clipped
+samples are zero. The plosive energy on kept is reduced.</p>
 <p><strong>CLOSE the De-plosive module.</strong></p>
-<p>Step 5 – Reduce the background noise with Spectral De-noise</p>
-<p>I am going to move the cursor to the Module list on the right side
-panel and click the Spectral De-noise module, which sits in the Spectral
-Repair section below De-plosive, so that I can reduce the background
-hiss.</p>
+<p>Step 5 – Spectral De-noise</p>
+<p>Im going to move on to the next step and that is to reduce the
+background noise we hear throughout the file.</p>
+<p>For that im going to select a short section of isolated background
+noise in the spectrogram so that i can capture a isolated noise
+profile.</p>
+<p>Ive selected the region towards the end of the file where the speaker
+is not talking and only room sound or background noise can be heard.</p>
+<p><strong>SELECT a short section of background noise only.</strong></p>
+<p>After this im going to move the cursor to the module list on the
+right side panel and click Spectral De-noise, which sits below Music
+Rebalance and above Spectral Repair, so that I can reduce the hiss.</p>
+<p>I am going to open the Spectral De-noise module from the Module list
+so I can reduce the background hiss.</p>
 <p><strong>LOOK at the Module list on the right side panel.</strong></p>
-<p><strong>FIND the Spectral De-noise module in the Spectral Repair
-section below De-plosive.</strong></p>
+<p><strong>FIND Spectral De-noise, which sits below Music Rebalance and
+above Spectral Repair.</strong></p>
 <p><strong>CLICK Spectral De-noise to open it.</strong></p>
 <p>I am going to click the Learn button at the top of the Spectral
 De-noise module panel to capture the noise profile from the selected
@@ -215,7 +316,7 @@ left side of the module panel.</strong></p>
 side of the module panel.</strong></p>
 <p><strong>CLICK Preview, then Render on the full file.</strong></p>
 <p>I am going to keep the reduction gentle so the voice does not get
-warby or thin.</p>
+warbly or thin.</p>
 <p><strong>OPEN Waveform Statistics on the full file again from the
 right side panel under Measurements.</strong></p>
 <p>After Spectral De-noise the total RMS and integrated loudness have
@@ -238,22 +339,38 @@ specification.</p>
 <p><strong>FIND the Loudness module, which sits in the Utility section
 near the bottom of the Module list.</strong></p>
 <p><strong>CLICK Loudness to open it.</strong></p>
-<p><strong>SET target to -16 LUFS integrated and true peak limit to -1
-dB.</strong></p>
-<p><strong>CLICK Preview, then Render on the full file.</strong></p>
+<p><strong>SET Target Loudness to –16 LUFS / LKFS using the Integrated
+loudness slider on the right side of the Loudness module
+panel.</strong></p>
+<p><strong>SET True Peak Limit to –1.0 dBTP using the True peak slider
+just below the Integrated loudness slider.</strong></p>
+<p><strong>CLICK Preview, then Render.</strong></p>
+<p>I am going to check the final numbers against the delivery
+target.</p>
+<p>Integrated loudness should now be close to minus 16 LUFS and true
+peak should be at or below minus 1 dB.</p>
+<p><strong>OPEN Waveform Statistics on the full file from the right side
+panel under Measurements.</strong></p>
+<p><strong>READ THE FINAL INTEGRATED LOUDNESS AND TRUE PEAK VALUES FROM
+THE WAVEFORM STATISTICS WINDOW.</strong></p>
+<p>The file now meets the target.</p>
 <p><strong>CLOSE the Loudness module.</strong></p>
-<p>Step 7 – Export and verify</p>
-<p>I am going to go to File in the top menu bar and click Export so that
-I can save the cleaned file.</p>
+<p>Step 7 – Export</p>
+<p>I am going to move the cursor to the File menu in the top menu bar,
+click File, then move down to Export and click it so that I can save the
+cleaned file.</p>
+<p>In the export dialog I am going to set the format to 24-bit WAV and
+name the file cleaned-vocal.wav.</p>
 <p><strong>GO to File in the top menu bar.</strong></p>
 <p><strong>CLICK Export.</strong></p>
-<p>I am going to name the file cleaned-vocal.wav and save it to the
-desktop.</p>
-<p><strong>NAME the file cleaned-vocal.wav.</strong></p>
-<p><strong>SAVE to the desktop.</strong></p>
-<p>I am going to open the exported file in QuickTime and play a few
-sections to confirm the clicks and plosive are gone and the voice still
-sounds natural.</p>
+<p><strong>EXPORT as a 24-bit WAV named cleaned-vocal.wav.</strong></p>
+<p>Step 8 – Final audition in QuickTime</p>
+<p>I am going to move the cursor to the desktop and perform a single
+left mouse click on the cleaned-vocal.wav file to bring up the context
+menu, then select QuickTime Player from the menu so it opens.</p>
+<p>I am going to click the play button in the bottom-center of the
+QuickTime window and play the full short file so that I can confirm the
+problems are gone.</p>
 <p><strong>OPEN the exported file in QuickTime.</strong></p>
 <p><strong>PLAY a few sections.</strong></p>
 <p>The two clicks and the plosive on kept are gone, the background noise
@@ -279,6 +396,7 @@ minus 1 dB true peak so the file meets the delivery specification.</p>
 
     </div>
   </div>
+  <button id="refresh-btn">Refresh</button>
   <button id="refresh-btn">Refresh</button>
   <script>
   (function() {
