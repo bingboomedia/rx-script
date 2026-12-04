@@ -1,1 +1,321 @@
-PLACEHOLDER_WILL_BE_REPLACED
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Dawn — RX Vocal Cleanup Script</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --surface: #1e1e1e;
+      --text: #e8e8e8;
+      --heading: #90caf9;
+      --accent: #64b5f6;
+      --bold: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.5rem 5rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.05rem;
+      line-height: 2.0;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 2.5rem 2.2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+    h1, h2, h3 {
+      color: var(--heading);
+      font-weight: 700;
+      margin-top: 2.8rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+    h1 { font-size: 1.8rem; margin-top: 0; color: var(--accent); text-align: center; }
+    h2 { font-size: 1.4rem; border-bottom: 1px solid #333; padding-bottom: 0.4rem; }
+    p { margin: 1.4rem 0; }
+    strong, b { color: var(--bold); font-weight: 700; }
+    #refresh-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #64b5f6;
+      color: #121212;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+      z-index: 1000;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #refresh-btn:hover { background: #90caf9; }
+    #refresh-btn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="content">
+<p><strong>PROJECT DAWN RECORDING SCRIPT</strong></p>
+<p><strong>iZotope RX Vocal Cleanup</strong></p>
+<p>BEFORE PRESSING RECORD</p>
+<p>Accessibility Inspector running, window closed, Dock dot visible</p>
+<p>TaskRecorder: description + apps correct</p>
+<p>Unused windows closed</p>
+<p>Studio, Slack and project docs closed</p>
+<p>Insightful minimized</p>
+<p>1. START (under 2 minutes)</p>
+<p><strong>SHOW the approved Goal document.</strong></p>
+<p><strong>MINIMIZE TaskRecorder.</strong></p>
+<p>My goal is to clean a raw vocal recording that contains clicks, one
+plosive and background noise using only iZotope RX. I will apply the
+De-click, De-plosive and Spectral De-noise modules, adjust the settings
+so the voice stays natural, and deliver a cleaned audio file that meets
+typical podcast delivery targets of around minus 16 LUFS integrated and
+minus 1 dB true peak. The starting file is a short 10-second
+cybersecurity explanation. It has two clicks, one hard plosive on the
+word kept, and a layer of background noise. My plan is: first open the
+file in QuickTime to hear the problems, then import it into RX, measure
+the baseline waveform statistics, remove the two clicks with De-click,
+attenuate the plosive on kept with De-plosive, reduce the noise with
+Spectral De-noise, perform a final loudness and limiting stage, check
+the final levels against the delivery target, and export the cleaned
+file.</p>
+<p><strong>HIDE the Goal document.</strong></p>
+<p>2. DURING</p>
+<p>Step 1 – QuickTime audition</p>
+<p>I am going to move the cursor to the top-right corner of the desktop
+where the raw vocal WAV file is sitting, just below the task files
+folder, so that I can open it and hear the problems first.</p>
+<p>I am going to perform a single left mouse click on the file to bring
+up the context menu, then select QuickTime Player from the menu so it
+opens on the screen.</p>
+<p><strong>OPEN QuickTime Player.</strong></p>
+<p><strong>OPEN the raw vocal file.</strong></p>
+<p>I am going to move the cursor to the play button in the bottom-center
+of the QuickTime window and click it so that I can listen to the full
+file.</p>
+<p><strong>PLAY the file.</strong></p>
+<p>I can hear a click on the word What, a second click after the word
+information, a hard plosive on the word kept, and a steady background
+hiss. These are the three problems I will fix in RX.</p>
+<p><strong>CLOSE QuickTime.</strong></p>
+<p>Step 2 – Import into RX and baseline measurement</p>
+<p>I am going to move the cursor to the dock on the left side of the
+screen and click the iZotope RX icon, which has white RX lettering on a
+dark background, so that I can open the editor.</p>
+<p><strong>OPEN iZotope RX.</strong></p>
+<p>Once RX is open I am going to move the cursor to the File menu in the
+top-left corner of the RX window, click File, then move down the menu to
+the Open item and click it so that I can load the raw file.</p>
+<p><strong>GO to File in the top menu bar at the very top of the
+screen.</strong></p>
+<p><strong>CLICK Open.</strong></p>
+<p>I am going to select the raw vocal file from the desktop and open it
+so that it loads into RX.</p>
+<p><strong>SELECT the raw vocal file.</strong></p>
+<p><strong>CLICK Open.</strong></p>
+<p>The file is now open in RX. I am going to move the cursor to the
+right side panel and click Waveform Statistics so that I can measure the
+baseline levels before any processing.</p>
+<p><strong>OPEN Waveform Statistics from the right side panel under
+Measurements.</strong></p>
+<p>I am going to read the Integrated Loudness and True Peak values so
+that I know the starting point.</p>
+<p><strong>READ THE BASELINE INTEGRATED LOUDNESS AND TRUE PEAK FROM THE
+WAVEFORM STATISTICS WINDOW.</strong></p>
+<p>The baseline is noted. I am going to close the Waveform Statistics
+window.</p>
+<p><strong>CLOSE Waveform Statistics.</strong></p>
+<p>Step 3 – De-click</p>
+<p>I am going to look at the spectrogram. As we can see, the spectrogram
+shows a bright vertical line on the word What. That is the first
+click.</p>
+<p>I am going to move the cursor to the Module list on the right side
+panel and click De-click so that the module opens.</p>
+<p><strong>LOOK at the Module list on the right side panel.</strong></p>
+<p><strong>FIND the De-click module.</strong></p>
+<p><strong>CLICK De-click to open it.</strong></p>
+<p>I am going to move to the Sensitivity slider. It is on the right side
+of the De-click panel, not in the middle. This click is too strong. Only
+the maximum Sensitivity of 10 fully removes it without leaving a residual
+click, so I am setting it to 10.0.</p>
+<p><strong>MOVE the Sensitivity slider all the way to the right to 10.0
+because the click is too strong and only the maximum setting fully
+removes it.</strong></p>
+<p>I am going to click Preview to hear the result, then Render to apply
+it.</p>
+<p><strong>CLICK Preview, then Render.</strong></p>
+<p>The first click is gone. I am going to find the second click after
+the word information. It is also a bright vertical line on the
+spectrogram.</p>
+<p>I am going to set Sensitivity to 10.0 again for the same reason – the
+click is too strong and only the maximum setting fully removes it – then
+Preview and Render.</p>
+<p><strong>SET Sensitivity to 10.0 again.</strong></p>
+<p><strong>CLICK Preview, then Render.</strong></p>
+<p>Both clicks are now removed.</p>
+<p>Step 4 – De-plosive</p>
+<p>I am going to look at the waveform around the word kept. There is a
+large low-frequency spike. That is the hard plosive.</p>
+<p>I am going to move the cursor to the Module list and click De-plosive
+so that the module opens.</p>
+<p><strong>LOOK at the Module list on the right side panel.</strong></p>
+<p><strong>FIND the De-plosive module.</strong></p>
+<p><strong>CLICK De-plosive to open it.</strong></p>
+<p>I am going to set the Frequency limit to 342 Hz so that only the
+plosive energy is affected and the rest of the voice stays intact.</p>
+<p><strong>SET Frequency limit to 342 Hz.</strong></p>
+<p>I am going to click Preview to hear the result, then Render to apply
+it.</p>
+<p><strong>CLICK Preview, then Render.</strong></p>
+<p>The plosive on kept is now attenuated.</p>
+<p>Step 5 – Spectral De-noise</p>
+<p>I am going to move the cursor to the Module list and click Spectral
+De-noise so that the module opens.</p>
+<p><strong>LOOK at the Module list on the right side panel.</strong></p>
+<p><strong>FIND the Spectral De-noise module.</strong></p>
+<p><strong>CLICK Spectral De-noise to open it.</strong></p>
+<p>I am going to click the Learn button so that RX can capture a noise
+profile from a quiet section.</p>
+<p><strong>CLICK the Learn button.</strong></p>
+<p>I am going to set a gentle reduction amount. Based on the image
+settings, Threshold is at -2.1 dB and Reduction is at 26.0. This keeps
+the reduction gentle so the voice stays natural and free of artifacts.</p>
+<p><strong>SET Threshold to -2.1 dB.</strong></p>
+<p><strong>SET Reduction to 26.0.</strong></p>
+<p>I am going to click Preview to hear the result, then Render to apply
+it.</p>
+<p><strong>CLICK Preview, then Render.</strong></p>
+<p>The background noise is now reduced.</p>
+<p>Step 6 – Loudness and limiting</p>
+<p>I am going to move the cursor to the Module list and click Loudness so
+that the module opens.</p>
+<p><strong>LOOK at the Module list on the right side panel.</strong></p>
+<p><strong>FIND the Loudness module, which sits in the Utility section
+near the bottom of the Module list.</strong></p>
+<p><strong>CLICK Loudness to open it.</strong></p>
+<p>The interface shows the values in LKFS, which is the same as
+LUFS.</p>
+<p>I am going to set the target to minus 16 LUFS integrated and the true
+peak limit to minus 1 dB so that the file meets the podcast
+specification.</p>
+<p><strong>SET Target Loudness to –16 LUFS / LKFS using the Integrated
+loudness slider on the right side of the Loudness module
+panel.</strong></p>
+<p><strong>SET True Peak Limit to –1.0 dBTP using the True peak slider
+just below the Integrated loudness slider.</strong></p>
+<p><strong>CLICK Preview, then Render.</strong></p>
+<p>I am going to check the final numbers against the delivery
+target.</p>
+<p>Integrated loudness should now be close to minus 16 LUFS and true
+peak should be at or below minus 1 dB.</p>
+<p><strong>OPEN Waveform Statistics on the full file from the right side
+panel under Measurements.</strong></p>
+<p><strong>READ THE FINAL INTEGRATED LOUDNESS AND TRUE PEAK VALUES FROM
+THE WAVEFORM STATISTICS WINDOW.</strong></p>
+<p>The file now meets the target.</p>
+<p><strong>CLOSE the Loudness module.</strong></p>
+<p>Step 7 – Export</p>
+<p>I am going to move the cursor to the File menu in the top menu bar,
+click File, then move down to Export and click it so that I can save the
+cleaned file.</p>
+<p>In the export dialog I am going to set the format to 24-bit WAV and
+name the file cleaned-vocal.wav.</p>
+<p><strong>GO to File in the top menu bar.</strong></p>
+<p><strong>CLICK Export.</strong></p>
+<p><strong>EXPORT as a 24-bit WAV named cleaned-vocal.wav.</strong></p>
+<p>Step 8 – Final audition in QuickTime</p>
+<p>I am going to move the cursor to the desktop and perform a single
+left mouse click on the cleaned-vocal.wav file to bring up the context
+menu, then select QuickTime Player from the menu so it opens.</p>
+<p>I am going to click the play button in the bottom-center of the
+QuickTime window and play the full short file so that I can confirm the
+problems are gone.</p>
+<p><strong>OPEN the exported file in QuickTime.</strong></p>
+<p><strong>PLAY a few sections.</strong></p>
+<p>The two clicks and the plosive on kept are gone, the background noise
+is reduced, and the voice still sounds natural. This matches the
+goal.</p>
+<p>3. FINISH</p>
+<p>The cleaned file meets the goal. The two clicks, the plosive on kept,
+and the background noise are removed and the levels sit at the delivery
+target.</p>
+<p><strong>SHOW the exported file.</strong></p>
+<p>Epilogue (aim 3 minutes, under 4)</p>
+<p>I checked the result by comparing Waveform Statistics before and
+after each module and by listening in QuickTime. Key decisions: I used
+De-click Sensitivity 10.0 on both clicks because the clicks were too
+strong and only the maximum setting fully removed them without residual
+clicks. I set De-plosive Frequency limit to 342 Hz so only the plosive
+energy on kept was affected. I kept Spectral De-noise gentle to avoid
+artifacts. I finished with the Loudness module set to minus 16 LUFS and
+minus 1 dB true peak so the file meets the delivery specification.</p>
+<p><strong>The task is now complete.</strong></p>
+<p><strong>BRING UP TaskRecorder.</strong></p>
+<p><strong>CLICK Stop Recording.</strong></p>
+
+    </div>
+  </div>
+  <button id="refresh-btn">Refresh</button>
+  <script>
+  (function() {
+    const refreshBtn = document.getElementById('refresh-btn');
+    const STORAGE_KEY = 'rx_script_scroll';
+
+    function saveScroll(y) {
+      try { sessionStorage.setItem(STORAGE_KEY, String(y)); } catch (e) {}
+    }
+
+    function loadScroll() {
+      try {
+        const v = sessionStorage.getItem(STORAGE_KEY);
+        if (v) return parseInt(v, 10);
+      } catch (e) {}
+      const m = window.location.hash.match(/scroll=(\d+)/);
+      return m ? parseInt(m[1], 10) : null;
+    }
+
+    function clearScroll() {
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      if (window.location.hash.includes('scroll=')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function restoreScroll() {
+      const y = loadScroll();
+      if (y !== null && !isNaN(y)) {
+        // Small delay so layout is fully settled
+        setTimeout(function() {
+          window.scrollTo(0, y);
+          clearScroll();
+        }, 50);
+      }
+    }
+
+    refreshBtn.addEventListener('click', function() {
+      const y = Math.round(window.scrollY || window.pageYOffset || 0);
+      saveScroll(y);
+      const base = window.location.pathname + window.location.search;
+      window.location.href = base + '#scroll=' + y + '&t=' + Date.now();
+    });
+
+    if (document.readyState === 'complete') {
+      restoreScroll();
+    } else {
+      window.addEventListener('load', restoreScroll);
+    }
+  })();
+</script>
+</body>
+</html>
